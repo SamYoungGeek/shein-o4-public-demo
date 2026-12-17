@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="wash" x2="0" y2="1"><stop stop-color="#72bbd1"/><stop offset=".63" stop-color="#d6ebe1"/><stop offset="1" stop-color="#fff1ba"/></linearGradient>
+ <linearGradient id="field" x1="0" x2=".85" y2="1"><stop stop-color="#b3cf70"/><stop offset="1" stop-color="#779d53"/></linearGradient>
+ <linearGradient id="silk" x1=".3" x2=".9" y2="1"><stop stop-color="#91ba67"/><stop offset="1" stop-color="#5f9264"/></linearGradient>
+ <linearGradient id="trunk" x1="0" x2="1" y2="1"><stop stop-color="#8c5c41"/><stop offset=".55" stop-color="#684938"/><stop offset="1" stop-color="#453b2d"/></linearGradient>
+ <radialGradient id="platform" cx=".37" cy=".25" r=".8"><stop stop-color="#dcaf75"/><stop offset=".65" stop-color="#b88755"/><stop offset="1" stop-color="#95623d"/></radialGradient>
+ <linearGradient id="lip" x2="0" y2="1"><stop stop-color="#936341"/><stop offset="1" stop-color="#68472f"/></linearGradient>
+</defs>
+<path d="M0 0H720V685H0Z" fill="url(#wash)"/>
+<ellipse cx="386" cy="178" rx="107" ry="94" fill="#fff5d2" opacity=".32"/>
+</svg>

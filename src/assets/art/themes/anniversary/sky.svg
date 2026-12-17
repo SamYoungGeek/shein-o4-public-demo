@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" preserveAspectRatio="none">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d49abc"/><stop offset="1" stop-color="#f8d7a9"/></linearGradient></defs><path d="M0 0H720V650H0Z" fill="url(#sky)"/><ellipse cx="352" cy="178" rx="84" ry="69" fill="#fff2be" opacity=".65"/><path d="M105 212q14-17 32-8 19-29 42-10 10 9 25 13 14-1 20 11H105Zm407 3q22-13 35-4 22-17 42 6 20 0 28 10H510Z" fill="#fff2be" opacity=".43"/>
+</svg>

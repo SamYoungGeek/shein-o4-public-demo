@@ -1,0 +1,13 @@
+{
+  "activity_id": "knock_stock_demo",
+  "per_user_draws": 3,
+  "per_user_wins": 1,
+  "reset_period": "daily",
+  "tiers": [
+    {"prize_id":"T1","name":"虚构商品免单","probability":0.01,"stock_total":20},
+    {"prize_id":"T2","name":"满 199 减 40","probability":0.07,"stock_total":150},
+    {"prize_id":"T3","name":"免运费","probability":0.20,"stock_total":800},
+    {"prize_id":"T4","name":"100 积分","probability":0.30,"stock_total":1200},
+    {"prize_id":"T5","name":"满 49 减 5","probability":0.37,"stock_total":1000}
+  ]
+}

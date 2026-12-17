@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>咚咚有货</title>
+  <link rel="preload" href="/assets/art/hammer.svg" as="image">
+  <link rel="stylesheet" href="/game.css">
+</head>
+<body>
+<main class="scene" aria-label="咚咚有货">
+  <div class="landscape" aria-hidden="true"></div>
+  <div class="stage" id="stage">
+    <header class="hud">
+      <div class="top-actions">
+        <button class="round wood-sign" id="rulesBtn" type="button" aria-label="查看玩法规则、概率及库存">规则</button>
+        <button class="round wood-sign" id="sound" type="button" aria-label="声音" aria-pressed="true"></button>
+        <button class="wood-sign" id="exit-game" type="button" hidden>退出本局</button>
+      </div>
+      <div class="time wood-sign"><small>本局时间</small><strong id="time">30<span> 秒</span></strong></div>
+      <div class="score-stack">
+        <div class="score wood-sign"><small>本局分数</small><strong id="score">0<span> 分</span></strong></div>
+        <p id="chances" class="chances wood-sign" aria-live="polite">剩余次数待确认</p>
+      </div>
+    </header>
+    <div class="field">
+      <div class="field-title"><h1 id="activity-title">咚咚有货</h1><p id="theme-name" hidden></p></div>
+      <div class="board"><div id="holes" class="holes" aria-label="七个地鼠洞"></div></div>
+    </div>
+    <section class="control" aria-label="场次与道具">
+      <div class="play-row">
+        <div class="play-info">
+          <p id="pace" class="pace wood-sign" hidden></p>
+        </div>
+        <div class="items" aria-label="道具">
+          <button id="bomb" class="wood-sign" type="button" disabled></button>
+          <span id="life" class="wood-sign"></span>
+          <button id="clear" class="wood-sign" type="button" hidden disabled></button>
+        </div>
+      </div>
+      <div class="bomb-actions wood-sign" id="bombActions" hidden>
+        <span id="bombHint">先选择目标洞口</span>
+        <button id="bombConfirm" type="button">确认</button><button id="bombCancel" type="button">取消</button>
+      </div>
+      <div class="center-control">
+        <div id="ready-panel">
+          <div class="modes" id="modes" aria-label="选择场次">
+            <button class="wood-sign selected" type="button" data-mode="timed" aria-pressed="true"><b>限时场</b><small>60 秒 · 首局 30 秒</small></button>
+            <button class="wood-sign" type="button" data-mode="classic" aria-pressed="false"><b>经典场</b><small>3 次机会</small></button>
+            <button class="wood-sign" type="button" data-mode="endless" aria-pressed="false"><b>无限场</b><small id="unlock-info">单局 50 分解锁</small></button>
+          </div>
+          <button class="primary" id="start" type="button">开始寻货</button>
+          <button id="tutorial-entry" type="button">认识地鼠 · 练习</button>
+        </div>
+        <div id="play-status" class="play-status" hidden><b id="combo">连击 0</b><button id="resume-settlement" class="primary" type="button" hidden>继续结算</button></div>
+        <p id="hint" class="status-hint" role="status"></p>
+      </div>
+    </section>
+    <div class="effects" id="effects" aria-hidden="true"></div>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-inner"><button class="close" type="button" aria-label="关闭">×</button><div id="dialogContent"></div></div></dialog>
+<script type="module" src="/client.js"></script>
+</body>
+</html>

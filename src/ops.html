@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>咚咚有货 · 活动运营</title>
+<style>
+:root{font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif;color:#282d24;background:#f6f5ef;--green:#274b3b;--line:#dbdfd4}
+*{box-sizing:border-box}
+body{margin:0}
+header{padding:18px max(24px,calc((100vw - 1220px)/2));background:#1d372b;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px}
+header a{color:#d7e5db;text-decoration:none}
+main{max-width:1270px;margin:auto;padding:30px 24px 60px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px} h2{font-size:19px;margin:0 0 14px} h3{font-size:16px;margin:22px 0 8px}
+p{margin:8px 0}
+.subtle{color:#546154}
+.layout{display:grid;grid-template-columns:minmax(280px,.75fr) minmax(0,1.25fr);gap:18px;margin-top:20px;align-items:start}
+.group{display:grid;gap:18px}
+section{background:#fffefa;border:1px solid var(--line);border-radius:12px;padding:22px;min-width:0}
+label{display:block;font-weight:600;margin:0 0 5px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid #bdc9bd;background:white;border-radius:6px;color:inherit}
+textarea{resize:vertical;min-height:118px}
+button{border:1px solid #a9bbaf;border-radius:6px;padding:8px 14px;background:white;color:#234536;cursor:pointer}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+button:disabled{opacity:.5;cursor:default}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+fieldset{border:0;padding:0;margin:12px 0;display:flex;gap:12px;flex-wrap:wrap}
+fieldset label{display:flex;align-items:center;gap:5px;font-weight:400;margin:0}
+fieldset input{width:auto}
+ol,ul{padding-left:23px;margin:8px 0}
+.history{padding-left:0;list-style:none}
+.history li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.table{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{background:#eef2e9}
+code,pre{font-family:Consolas,monospace;overflow-wrap:anywhere}
+pre{background:#eef2e9;padding:12px;max-height:380px;overflow:auto;white-space:pre-wrap}
+#status{color:#31533d}
+.error{color:#982f24;background:#fff1ea;border-radius:8px;padding:8px 12px}
+.copy-preview{margin:12px 0;padding:12px 14px;border:1px solid var(--line);background:#f4f7f0;border-radius:8px}
+.copy-preview h3{margin:0 0 8px}
+.copy-preview dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px;margin:0}
+.copy-preview dt{font-weight:600}.copy-preview dd{margin:0;overflow-wrap:anywhere}
+.copy-pass{font-weight:600;color:#27553b}
+#source{font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:750px){.layout{grid-template-columns:1fr} section{padding:16px}}
+</style>
+</head>
+<body>
+<header><strong>咚咚有货 · 活动运营</strong><a href="/">打开玩家页 ↗</a></header>
+<main>
+<h1>活动配置</h1>
+<p id="active" class="subtle"></p>
+<p id="status" role="status"></p>
+<div class="layout">
+<div class="group">
+<section aria-labelledby="compose">
+<h2 id="compose">一句话需求</h2>
+<div id="access" hidden><label for="token">运营访问令牌</label><input id="token" type="password" autocomplete="off"><div class="actions"><button id="connect">连接</button></div></div>
+<label for="activity">配置来源</label><select id="activity"></select>
+<div class="actions"><button id="activate">切换为玩家页当前活动</button></div>
+<form id="form">
+<fieldset aria-label="操作">
+<label><input type="radio" name="action" value="create" checked>新建</label>
+<label><input type="radio" name="action" value="edit">修改</label>
+<label><input type="radio" name="action" value="copy">跨站复制</label>
+</fieldset>
+<fieldset aria-label="玩家展示设置">
+  <legend>玩家展示</legend>
+  <label for="scene-theme">节日背景</label>
+  <select id="scene-theme"><option value="">沿用当前背景</option></select>
+  <img id="scene-preview" alt="" hidden style="width:100%;height:140px;object-fit:cover;object-position:center 42%;margin-block:8px;border-radius:8px">
+  <label for="rule-copy">玩家规则文案</label>
+  <select id="rule-copy"><option value="">沿用活动规则文案</option></select>
+  <button id="preview-presentation" type="button">预览展示改动</button>
+</fieldset>
+<label for="prompt">活动需求</label>
+<textarea id="prompt" maxlength="1500" required placeholder="例如：美国站做咚咚有货，每人每天 3 次，最多中 1 次，奖品是 10 美元券 100 张和免邮 300 份。"></textarea>
+<div class="actions"><button class="primary" type="submit">生成预览</button><span id="source" class="subtle"></span></div>
+</form>
+</section>
+<section>
+<h2>版本历史</h2>
+<ol class="history" id="history"></ol>
+</section>
+<section>
+<h2>活动与用户记录</h2>
+<label for="user">测试用户 ID（选填）</label><input id="user" maxlength="128" placeholder="输入测试用户 ID 查看已用次数和中奖记录">
+<div class="actions"><button id="snapshot">读取当前记录</button><button id="pin-snapshot" disabled>设为修改前</button><button id="download" disabled>下载 JSON</button></div>
+<div id="record"></div>
+</section>
+</div>
+<div class="group">
+<section id="compare-version" hidden>
+<h2>发布前后记录对比</h2>
+<p id="compare-caption" class="subtle" role="status"></p>
+<div id="compare-values" class="table"></div>
+<div class="actions"><button id="clear-comparison">清除对比</button></div>
+</section>
+<section id="published">
+<h2>当前版本规则</h2>
+<div id="published-summary" class="subtle"></div>
+</section>
+<section aria-labelledby="preview-title">
+<h2 id="preview-title">配置预览</h2>
+<p id="empty" class="subtle">输入需求后，这里显示校验结果、补全参数、版本差异和规则摘要。</p>
+<div id="review" hidden>
+<p id="review-source" class="subtle"></p><div id="issues"></div>
+<div id="copy-preview" class="copy-preview" hidden>
+<h3 id="copy-title"></h3><p id="copy-check"></p><dl id="copy-fields"></dl>
+</div>
+<div class="actions"><button class="primary" id="publish" disabled>确认生效</button><button id="discard">丢弃预览</button></div>
+<div id="details">
+<h3>规则摘要</h3><ul id="summary"></ul>
+<h3>系统补全</h3><div class="table" id="assumptions"></div>
+<h3>版本差异</h3><div class="table" id="changes"></div>
+</div>
+<details><summary>查看配置 JSON</summary><pre id="json"></pre></details>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script type="module" src="/ops.js"></script>
+</body>
+</html>
