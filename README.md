@@ -1,2 +1,3 @@
-# shein-o4-public-demo
-Knock &amp; Stock: a student-built seasonal mini-game and campaign operations demo.
+# 咚咚有货｜SHEIN O4
+
+独立公开演示仓。项目源码、使用说明与测试即将随首版快照一同发布。
