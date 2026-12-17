@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 106">
+<defs>
+ <linearGradient id="fur" x2="0.95" y2="0.75"><stop stop-color="#dca06d"/><stop offset="1" stop-color="#9a5837"/></linearGradient>
+ <radialGradient id="belly" cx=".35" cy=".2" r=".9"><stop stop-color="#ffe2a5"/><stop offset="1" stop-color="#eeb77c"/></radialGradient>
+</defs>
+<g stroke="#663d27" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M21 35q-7-10 0-14 8-5 13 5m34-4q7-8 13-3 7 6 0 14" fill="#c98458"/>
+ <path d="M23 34q-5-8 2-10l5 3m40-3q5-5 9-2l1 4" fill="none" stroke="#a15839" stroke-width="2"/>
+ <path d="M20 45Q18 24 39 18l4-7 4 6 6-5 2 5q27 1 28 27 0 13 7 30 7 19-5 26H17Q7 91 12 77Z" fill="url(#fur)"/>
+ <path d="M35 49q0-10 14-12 15-2 22 10 0 14 7 29 6 16-5 24H30q-8-7-4-21Z" fill="url(#belly)" stroke="none"/>
+ <path d="M20 64q-3 11 3 18 5 5 13 4m47-22q5 11 0 17-4 5-12 5" fill="none"/>
+ <ellipse cx="36" cy="37" rx="3.8" ry="5" fill="#392920" stroke="none"/>
+ <ellipse cx="65" cy="36" rx="3.6" ry="4.8" fill="#392920" stroke="none"/>
+ <path d="M35 34h.5m29-1h.5" stroke="#fff7e7" stroke-width="1.6"/>
+ <path d="M45 42q7-6 13-1 1 5-6 9-7-2-7-8Z" fill="#884a37" stroke-width="1.2"/>
+ <path d="M52 50v3m-7 0q4 6 7 0 4 4 8-1" fill="none" stroke-width="1.35"/>
+ <path d="M51 55q4 1 6-1l-1 5-4 1Z" fill="#fff4d5" stroke-width="1"/>
+ <path d="M25 45l8 2m-9 2 8 1m34-3 8-3m-7 6 8-2" fill="none" stroke="#a6573c" stroke-width="1"/>
+ <path d="M26 32q4-8 11-10m19 2q6 0 10 3" fill="none" stroke="#efbf85" stroke-width="1.7"/>
+</g>
+</svg>
