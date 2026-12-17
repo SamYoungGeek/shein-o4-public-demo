@@ -145,3 +145,33 @@ test('theme music starts on unlock, loops on the beat and stops when hidden or m
   assert.equal(clock.size, 0);
   assert.equal(ctx.gains[0].gain.changes.at(-1)[0], 0);
 });
+
+test('round starts a local synth backing, follows elapsed phase and restores the theme on settlement', async (t) => {
+  const contexts = mockWebAudio(t);
+  const clock = new Map();
+  let nextTimer = 0;
+  stubGlobal(t, 'setInterval', (fn) => { clock.set(++nextTimer, fn); return nextTimer; });
+  stubGlobal(t, 'clearInterval', (id) => clock.delete(id));
+  stubGlobal(t, 'localStorage', { getItem: () => 'no', setItem() {} });
+  stubGlobal(t, 'fetch', () => { throw new Error('audio must not make network requests'); });
+  const audio = await load('round-synth');
+  audio.setMusic({ bpm: 88, waveform: 'sine', chords: [[60,64,67]], melody: [72] });
+  await audio.unlock();
+  const [ctx] = contexts;
+  const themeCount = ctx.voices.length;
+  audio.setRoundMusic(1, 550);
+  assert.equal(clock.size, 1);
+  assert.equal(ctx.voices.length, themeCount);
+  const before = ctx.voices.length;
+  ctx.currentTime += .5;
+  clock.values().next().value();
+  assert.ok(ctx.voices.length > before);
+  const during = ctx.voices.length;
+  audio.setRoundMusic(1, 600);
+  assert.equal(ctx.voices.length, during);
+  audio.setRoundMusic(0);
+  assert.equal(clock.size, 1);
+  assert.ok(ctx.voices.length > during);
+  audio.setPageVisible(false);
+  assert.equal(clock.size, 0);
+});

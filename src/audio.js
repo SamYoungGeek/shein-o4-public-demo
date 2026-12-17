@@ -16,7 +16,7 @@ try { muted = globalThis.localStorage?.getItem(storageKey) === 'yes'; } catch { 
 
 let ctx, master, resuming;
 let live = 0;
-let track, musicBus, musicTimer, beatIndex = 0, nextBeat = 0;
+let themeTrack, musicBus, musicTimer, beatIndex = 0, nextBeat = 0;
 let pageVisible = true;
 const musicVoices = new Set();
 const musicLevel = .13;
@@ -78,6 +78,7 @@ function voice(start, length, type, from, to, volume, music = false) {
 const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
 
 function scheduleMusic() {
+  const track = roundActive ? roundMusic : themeTrack;
   const beat = 60 / track.bpm;
   const now = ctx.currentTime;
   // Skip backlog after brief browser or audio-device stalls.
@@ -106,28 +107,46 @@ function stopMusic() {
   musicVoices.clear();
 }
 
-let roundRate = 0, roundBuffer, roundSource, loadingRound;
-let roundLoadFailed = false;
+const roundMusic = {
+  bpm: 120, waveform: 'triangle',
+  chords: [[57, 60, 64], [55, 59, 62], [53, 57, 60], [52, 55, 62]],
+  melody: [76, 72, 69, 72, 74, 71, 67, 71, 72, 69, 65, 69, 74, 71, 67, 64]
+};
+let roundActive = false;
+let musicElapsed = null;
 
-let roundStart = 0;
-function setRoundMusic() { syncMusic(); }
+function setRoundMusic(rate, elapsed) {
+  const active = Number.isFinite(rate) && rate > 0;
+  if (active === roundActive) return;
+  stopMusic();
+  roundActive = active;
+  beatIndex = 0;
+  musicElapsed = active && Number.isFinite(elapsed) ? Math.max(0, elapsed) / 1000 : null;
+  syncMusic();
+}
 
 function syncMusic() {
-  if (!track || muted || !pageVisible || ctx?.state !== 'running') {
+  if (!(roundActive ? roundMusic : themeTrack) || muted || !pageVisible || ctx?.state !== 'running') {
     stopMusic();
     return;
   }
   if (musicTimer !== undefined) return;
   nextBeat = ctx.currentTime + .025;
+  if (musicElapsed !== null) {
+    const beat = 60 / roundMusic.bpm;
+    beatIndex = Math.ceil(musicElapsed / beat);
+    nextBeat += beatIndex * beat - musicElapsed;
+    musicElapsed = null;
+  }
   scheduleMusic();
   musicTimer = setInterval(scheduleMusic, 70);
   musicTimer?.unref?.();
 }
 
 function setMusic(nextTrack) {
-  if (track === nextTrack) return;
+  if (themeTrack === nextTrack) return;
   stopMusic();
-  track = nextTrack;
+  themeTrack = nextTrack;
   beatIndex = 0;
   syncMusic();
 }
